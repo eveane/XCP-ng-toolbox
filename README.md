@@ -152,6 +152,28 @@ sudo dpkg -i xcp-bundle-analyzer_*_amd64.deb     # installs /usr/bin/xcp-bundle-
 xcp-bundle-analyzer analyze XenServer-host1-20260616.tar.bz2
 ```
 
+## xcpng-release-id
+
+A Python tool (standard library only, GPL-2.0-only, **experimental**). It does
+two things:
+- builds one RPM manifest per XCP-ng update (`8.3-Nov-26-U5.txt`, ...) from the
+  Koji tagging history, with each update named after its xcp-ng.org blog post
+  and cross-checked against the forum's update announcements
+- tells which update a host is at from a xen-bugtool bundle (`rpm-qa.out`,
+  `xapi-db.xml`, yum repos), and flags partial updates, testing or unofficial
+  builds, pending reboots and mixed pools.
+
+Output is text, JSON or a self-contained HTML report.
+
+```
+cd xcpng-release-id
+./xcpng_release_id.py fetch-ca                # once: trust the Koji hub's CA
+./xcpng_release_id.py sync --version 8.3      # build / refresh the per-update manifests
+./xcpng_release_id.py check bug-report-*.tar.bz2 -o report.html
+```
+
+See [xcpng-release-id/README.md](xcpng-release-id/README.md).
+
 ## xoa-support
 
 GPL-2.0-only toolkit to collect, scrub, optionally anonymise and inspect support
