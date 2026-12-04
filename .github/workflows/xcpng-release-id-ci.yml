@@ -1,0 +1,34 @@
+name: xcpng-release-id-ci
+
+# Runs the xcpng-release-id test suite (unit + end-to-end against mock Koji /
+# blog / forum servers, TLS with a throw-away CA, synthetic bugtool bundles).
+# Two Python versions: 3.9 exercises the openssl fallback of fetch-ca,
+# 3.13 the native certificate-chain API and strict X.509 mode.
+
+"on":
+  push:
+    paths: ["xcpng-release-id/**", ".github/workflows/xcpng-release-id-ci.yml"]
+  pull_request:
+    paths: ["xcpng-release-id/**", ".github/workflows/xcpng-release-id-ci.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.13"]
+    defaults:
+      run:
+        working-directory: xcpng-release-id
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: python3 -m compileall -q xcpng_release_id.py tests
+      - run: python3 xcpng_release_id.py -V
+      - run: python3 tests/run_tests.py

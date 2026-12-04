@@ -1,0 +1,4 @@
+# xcpng-release-id: local data and caches (see README "Quick start")
+xcpng-release-data/
+__pycache__/
+*.pyc
