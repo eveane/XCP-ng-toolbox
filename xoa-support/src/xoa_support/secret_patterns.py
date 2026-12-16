@@ -10,6 +10,13 @@ leave an XOA in a support bundle. Both the sos plugin (sos-plugin/xoa.py)
 and the standalone scrubber (bin/xoa_scrub.py) import from here so the
 two collection paths can never drift apart.
 
+Aligned with (but not copied from) the upstream @vates/obfuscate rules:
+https://github.com/vatesfr/xen-orchestra/tree/master/%40vates/obfuscate —
+export-tier sensitive keys (api[-_]?key, encryptionKey, privateKey, pw_hash,
+/passphrase|password|secret|token/i) and URL credential redaction; extended
+by https://github.com/vatesfr/xen-orchestra/pull/10737 (support-bundle export
++ findLeaks leak check). Repo-wide summary: docs/OBFUSCATION-REFERENCE.md.
+
 License: GPL-2.0-only (see ../../LICENSE), same as sosreport.
 """
 

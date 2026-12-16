@@ -42,3 +42,10 @@ Output: `out.tar.gz` + `out.tar.gz.scrub-report.json`.
 Add a pattern to `SECRET_PATTERNS` in `secret_patterns.py` (with a test in
 `tests/test_secret_patterns.py`). Both the sos plugin and the scrubber pick
 it up automatically — that is why there is exactly one list.
+
+Keep the list aligned with the upstream
+[`@vates/obfuscate`](https://github.com/vatesfr/xen-orchestra/tree/master/%40vates/obfuscate)
+export rules and
+[PR #10737](https://github.com/vatesfr/xen-orchestra/pull/10737)
+(`findLeaks` verification) — see [OBFUSCATION-REFERENCE.md](OBFUSCATION-REFERENCE.md)
+for the repo-wide reference.
