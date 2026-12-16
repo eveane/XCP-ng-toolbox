@@ -67,6 +67,34 @@ Semver-style `x.y.z` (`major.minor.patch`):
 Add an entry to `RELEASE_NOTES.md` for every version bump (new section at
 the top for minor/major releases, extend the current entry for patches).
 
+## Release and publishing rules (mandatory — issue #104)
+
+Every version bump must result in a published GitHub Release with binaries
+for **every supported platform**:
+
+| Platform | Assets |
+|---|---|
+| Linux x86_64 | `.tar.gz`, `.deb`, `.rpm` |
+| Linux arm64 | `.tar.gz`, `.deb`, `.rpm` |
+| Windows x86_64 | `.zip` |
+| macOS Intel (x86_64) | `.tar.gz` |
+| macOS Apple Silicon (arm64) | `.tar.gz` |
+
+- The `xcp-bundle-analyzer-release` workflow (`.github/workflows/xcp-bundle-analyzer-release.yml`)
+  builds and publishes all platform assets automatically on every push to
+  `main` that changes `xcp-bundle-analyzer/`, and on tag pushes matching
+  `xcp-bundle-analyzer-v*`. It also supports `workflow_dispatch`.
+- **Release notes**: every release must have release notes in the GitHub
+  Release body AND an entry in `RELEASE_NOTES.md`. Never publish a release
+  without updating both.
+- **Docs**: the README.md install section must always show the correct
+  download URLs (`releases/latest/download/...`) and install commands for
+  every platform listed above. Update the README in the same commit as any
+  change to the release workflow or supported platforms.
+- The `xcp-bundle-analyzer-version-guard` workflow fails any PR that touches
+  `xcp-bundle-analyzer/` without bumping the version — that bump is what
+  triggers the release.
+
 ## Commits
 
 Conventional style: `feat:`, `fix:`, `docs:`, `refactor:`, `test:`, `chore:`.
