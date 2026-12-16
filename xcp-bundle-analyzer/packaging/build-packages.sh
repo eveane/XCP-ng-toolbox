@@ -52,7 +52,9 @@ case "$OS" in
     if command -v zip >/dev/null 2>&1; then
       (cd "$WORK" && zip -q "$OUT/$NAME.zip" "$NAME/xcp-bundle-analyzer.exe")
     else
-      pwsh -NoProfile -Command "Compress-Archive -Path '$WORK\\$NAME\\xcp-bundle-analyzer.exe' -DestinationPath '$OUT\\$NAME.zip' -Force"
+      WIN_WORK="$(cygpath -w "$WORK")"
+      WIN_OUT="$(cygpath -w "$OUT")"
+      pwsh -NoProfile -Command "Compress-Archive -Path '$WIN_WORK\\$NAME\\xcp-bundle-analyzer.exe' -DestinationPath '$WIN_OUT\\$NAME.zip' -Force"
     fi
     ;;
   *)
@@ -107,7 +109,8 @@ install -m 755 xcp-bundle-analyzer %{buildroot}/usr/bin/xcp-bundle-analyzer
 /usr/bin/xcp-bundle-analyzer
 EOF
         rpmbuild -bb --define "_topdir $RPM" "$RPM/SPECS/xcp-bundle-analyzer.spec" >/dev/null
-        cp "$RPM/RPMS/$ARCH/xcp-bundle-analyzer-$VER-1.$ARCH.rpm" "$OUT/"
+        RPMFILE="$(find "$RPM/RPMS" -name "xcp-bundle-analyzer-$VER-1.*.rpm" | head -1)"
+        cp "$RPMFILE" "$OUT/"
       else
         echo "rpmbuild not found, skipping .rpm for $TARGET" >&2
       fi
