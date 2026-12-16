@@ -38,8 +38,6 @@ jobs:
           - { os: ubuntu-latest,   target: x86_64-unknown-linux-gnu,  name: linux-x86_64 }
           - { os: ubuntu-latest,   target: aarch64-unknown-linux-gnu, name: linux-aarch64 }
           - { os: windows-latest,  target: x86_64-pc-windows-msvc,    name: windows-x86_64 }
-          - { os: macos-13,        target: x86_64-apple-darwin,         name: macos-x86_64 }
-          - { os: macos-14,        target: aarch64-apple-darwin,        name: macos-arm64 }
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -64,6 +62,37 @@ jobs:
             *windows*) BIN="xcp-bundle-analyzer/target/${{ matrix.target }}/release/xcp-bundle-analyzer.exe" ;;
             *)         BIN="xcp-bundle-analyzer/target/${{ matrix.target }}/release/xcp-bundle-analyzer" ;;
           esac
+          chmod +x xcp-bundle-analyzer/packaging/build-packages.sh
+          xcp-bundle-analyzer/packaging/build-packages.sh "$BIN" "$VER" "${{ matrix.target }}" "dist-${{ matrix.name }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.name }}
+          path: dist-${{ matrix.name }}/*
+          retention-days: 1
+
+  build-macos:
+    name: build ${{ matrix.name }}
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: macos-13, target: x86_64-apple-darwin,    name: macos-x86_64 }
+          - { os: macos-14, target: aarch64-apple-darwin,   name: macos-arm64 }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+      - name: build release binary
+        working-directory: xcp-bundle-analyzer
+        run: cargo build --release --target ${{ matrix.target }}
+      - name: package
+        shell: bash
+        run: |
+          VER="$(sed -n 's/^version = "\(.*\)"/\1/p' xcp-bundle-analyzer/Cargo.toml | head -1)"
+          BIN="xcp-bundle-analyzer/target/${{ matrix.target }}/release/xcp-bundle-analyzer"
           chmod +x xcp-bundle-analyzer/packaging/build-packages.sh
           xcp-bundle-analyzer/packaging/build-packages.sh "$BIN" "$VER" "${{ matrix.target }}" "dist-${{ matrix.name }}"
       - uses: actions/upload-artifact@v4
@@ -140,4 +169,29 @@ jobs:
               --title "xcp-bundle-analyzer v${VERSION}" --notes-file /tmp/release-notes.md --latest \
               dist/*
           fi
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '[.assets[].name]'
+
+  release-macos:
+    name: upload macOS assets
+    needs: [build-macos, release]
+    if: needs.build-macos.result == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist-macos
+          pattern: macos-*
+          merge-multiple: true
+      - name: resolve version
+        id: ver
+        run: |
+          V="$(sed -n 's/^version = "\(.*\)"/\1/p' xcp-bundle-analyzer/Cargo.toml | head -1)"
+          echo "tag=xcp-bundle-analyzer-v$V" >> "$GITHUB_OUTPUT"
+      - name: upload macOS assets to release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.ver.outputs.tag }}
+        run: |
+          gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" --clobber dist-macos/*
+          (cd dist-macos && sha256sum * > SHA256SUMS-macos && gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" --clobber SHA256SUMS-macos)
           gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '[.assets[].name]'
