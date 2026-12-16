@@ -47,6 +47,21 @@ checks it). Every commit bumps the patch version (`z`); ask the user before a
 minor (`y`) bump; major stays 0. Add an entry to `RELEASE_NOTES.md` for every
 bump.
 
+## Release and publishing rules (mandatory — issue #104)
+
+Every version bump must result in a published GitHub Release:
+
+- **Artifact**: the single-file `xcpng_release_id.py` is published as a
+  release asset (tag `xcpng-release-id-v<VERSION>`), so users can download
+  it directly without cloning the repo. Supported environments: any system
+  with Python 3.6+ (Linux, macOS, Windows, XCP-ng dom0).
+- **Release notes**: every release must have release notes in the GitHub
+  Release body AND an entry in `RELEASE_NOTES.md`. Never publish without
+  updating both.
+- **Docs**: the README.md quick-start section must always show the correct
+  `releases/latest/download/...` URL when a release exists. Update docs in
+  the same commit as any version bump or release change.
+
 ## Commits
 
 Conventional style: `feat:`, `fix:`, `docs:`, `refactor:`, `test:`, `chore:`.

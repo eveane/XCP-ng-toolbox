@@ -84,3 +84,19 @@ python3 tools/dependency_report.py && git diff --exit-code docs/DEPENDENCIES.md
   `xoa-support_<VERSION>_all.deb` as release `xoa-support-v<VERSION>`.
   Always bump `xoa-support/VERSION` in the same PR (enforced by the
   `xoa-support-version-guard` workflow) — that is what triggers the release.
+
+## Release and publishing rules (mandatory — issue #104)
+
+Every version bump must result in a published GitHub Release with the
+installable artifact for every supported environment:
+
+- **XOA (Debian-based)**: self-contained `xoa-support_<VERSION>_all.deb` +
+  `SHA256SUMS`, published as release `xoa-support-v<VERSION>` by the
+  `xoa-support-release` workflow on every merge to `main` that changes
+  `xoa-support/`.
+- **Release notes**: every release must have release notes in the GitHub
+  Release body AND an entry in `RELEASE_NOTES.md`. Never publish without
+  updating both.
+- **Docs**: the README.md install section must always show the correct
+  `releases/latest/download/...` URL and install command. Update docs in
+  the same commit as any packaging or release change.

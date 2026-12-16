@@ -19,6 +19,23 @@ All projects in this repository follow `x.y.z` (major.minor.patch):
 See `xcp-bundle-analyzer/RELEASE_NOTES.md` for the per-version history of the
 analyzer.
 
+## Release and publishing rules (mandatory — issue #104)
+
+Every project in this repository must publish binaries/artifacts as GitHub
+Releases on every version bump, for every supported OS/environment:
+
+1. **Publish binaries for each release on each supported OS/environment.**
+   Each project's release workflow (or manual `gh release create`) must
+   attach the installable artifact(s) for every platform the tool supports.
+   See each project's `AGENTS.md` / `README.md` for its platform matrix.
+2. **Ensure release notes are updated.** Every release must have notes in
+   the GitHub Release body AND an entry in the project's `RELEASE_NOTES.md`.
+   Never publish a release without updating both.
+3. **Keep docs current with install/download paths.** Each project's README
+   must always show the correct `releases/latest/download/...` URLs and
+   install commands. Update docs in the same commit as any change to the
+   release workflow, version, or supported platforms.
+
 ## File headers (mandatory)
 
 Every script and core source file (`.sh`, `.py`, `.rs`, and Debian maintainer

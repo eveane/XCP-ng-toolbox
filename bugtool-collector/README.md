@@ -60,15 +60,26 @@ sudo ./install.sh
 The single `.deb` alone is also enough on a stock airgapped XOA, since the
 only hard dependency (`openssh-client`) is part of the XOA base image.
 
-## Release
+## Release and publishing rules (mandatory — issue #104)
 
-Publishing follows the same pattern as `xoa-support`: on every merge to
-`main` that changes `bugtool-collector/` or `bugtool_collector.sh`, the
-`bugtool-collector-release` workflow builds the `.deb`, publishes it (with
-`SHA256SUMS`) plus the airgap bundle as GitHub Release
-`bugtool-collector-v<VERSION>` (tag `bugtool-collector-v*`,
-`workflow_dispatch` fallbacks). `bugtool-collector-version-guard` fails any PR
-that changes these paths without bumping `bugtool-collector/VERSION`.
+Every version bump must result in a published GitHub Release with the
+installable artifact for every supported environment:
+
+- **XOA online**: `bugtool-collector_<VERSION>_all.deb` + `SHA256SUMS`.
+- **XOA airgapped**: `bugtool-collector_<VERSION>_airgap.tar.gz` (the `.deb`
+  + all dependency `.debs` + offline `install.sh`).
+- Published as release `bugtool-collector-v<VERSION>` by the
+  `bugtool-collector-release` workflow on every merge to `main` that changes
+  `bugtool-collector/` or `bugtool_collector.sh` (tag `bugtool-collector-v*`
+  and `workflow_dispatch` fallbacks also work).
+- `bugtool-collector-version-guard` fails any PR that changes these paths
+  without bumping `bugtool-collector/VERSION` — that bump triggers the release.
+- **Release notes**: every release must have release notes in the GitHub
+  Release body AND an entry in `RELEASE_NOTES.md`. Never publish without
+  updating both.
+- **Docs**: this README's install section must always show the correct
+  `releases/latest/download/...` URLs for both the `.deb` and the airgap
+  bundle. Update docs in the same commit as any packaging or release change.
 
 Build the package manually with:
 
