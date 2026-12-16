@@ -32,7 +32,7 @@ project makes the bundle:
 | `bin/xoa_bundle_inspect.py` | bundle summary, text or `--json` |
 | `src/xoa_support/` | shared python package (secret patterns, anonymiser) |
 | `tools/` | dependency inventory generator |
-| `docs/` | DESIGN, COLLECTION, SCRUBBING, ANONYMISATION, CONSUMING, DEPENDENCY-SECURITY, DEPENDENCIES (generated) |
+| `docs/` | DESIGN, COLLECTION, SCRUBBING, ANONYMISATION, CONSUMING, OBFUSCATION-REFERENCE, DEPENDENCY-SECURITY, DEPENDENCIES (generated) |
 | `tests/` | pytest suite + fixtures |
 
 ## Quick start
@@ -78,6 +78,14 @@ Our own code is **GPL-2.0-only** (same as sosreport, whose plugin API we
 target); we integrate with xen-orchestra (AGPL/ISC) via its config/plugin
 interfaces and do not copy its code. See [LICENSE](LICENSE) and
 [SECURITY.md](SECURITY.md).
+
+Upstream references for this bundle toolkit:
+[@vates/obfuscate](https://github.com/vatesfr/xen-orchestra/tree/master/%40vates/obfuscate)
+(redaction rules, mirrored repo-wide in
+[docs/OBFUSCATION-REFERENCE.md](docs/OBFUSCATION-REFERENCE.md)) and
+[xen-orchestra PR #10737](https://github.com/vatesfr/xen-orchestra/pull/10737)
+(securized XOA support-bundle export, `POST /rest/v0/xoa/support-bundle`, and
+`findLeaks()` leak verification).
 
 ## Versioning
 

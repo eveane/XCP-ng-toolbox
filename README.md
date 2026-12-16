@@ -198,3 +198,9 @@ bundles from a Xen Orchestra Appliance (XOA), for airgapped troubleshooting.
 Includes a sos report plugin (`sos report -o xoa`), a no-dependency standalone
 collector, a strict scrubber/anonymiser (`xoa_scrub.py`) and a bundle inspector
 (text/JSON). See `xoa-support/README.md` and `xoa-support/docs/`.
+
+All projects in this repo that redact or share host/XO data follow the upstream
+`@vates/obfuscate` rules referenced repo-wide in
+[xoa-support/docs/OBFUSCATION-REFERENCE.md](xoa-support/docs/OBFUSCATION-REFERENCE.md)
+(see also [xen-orchestra PR #10737](https://github.com/vatesfr/xen-orchestra/pull/10737),
+securized XOA support-bundle export).

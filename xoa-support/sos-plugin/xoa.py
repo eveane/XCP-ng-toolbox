@@ -18,6 +18,11 @@ Collects XOA-specific state on top of the default sos report:
 All collected files are post-processed with the shared secret patterns
 from xoa_support.secret_patterns so passwords, keys, tokens and S3
 credentials are redacted before the archive is sealed.
+
+Upstream reference for the securized XOA support-bundle export this plugin
+complements: https://github.com/vatesfr/xen-orchestra/pull/10737
+(redact() / findLeaks() rules from @vates/obfuscate, summarized repo-wide in
+docs/OBFUSCATION-REFERENCE.md).
 """
 
 import os
