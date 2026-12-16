@@ -140,8 +140,8 @@ jobs:
           | Linux x86_64 | \`xcp-bundle-analyzer_${VERSION}_amd64.tar.gz\` / \`.deb\` / \`.rpm\` |
           | Linux arm64 | \`xcp-bundle-analyzer_${VERSION}_arm64.tar.gz\` / \`.deb\` / \`.rpm\` |
           | Windows x86_64 | \`xcp-bundle-analyzer_${VERSION}_x86_64.zip\` |
-          | macOS Intel | \`xcp-bundle-analyzer_${VERSION}_x86_64.tar.gz\` |
-          | macOS Apple Silicon | \`xcp-bundle-analyzer_${VERSION}_arm64.tar.gz\` |
+          | macOS Intel | \`xcp-bundle-analyzer_${VERSION}_macos-x86_64.tar.gz\` |
+          | macOS Apple Silicon | \`xcp-bundle-analyzer_${VERSION}_macos-arm64.tar.gz\` |
 
           ### Install on Linux (deb package)
 
@@ -177,6 +177,7 @@ jobs:
     if: needs.build-macos.result == 'success'
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
           path: dist-macos

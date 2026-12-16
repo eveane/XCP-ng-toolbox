@@ -26,11 +26,11 @@ OUT="$4"
 mkdir -p "$OUT"
 
 case "$TARGET" in
-  x86_64-unknown-linux-gnu)  ARCH=amd64;  OS=linux ;;
-  aarch64-unknown-linux-gnu) ARCH=arm64;  OS=linux ;;
-  x86_64-pc-windows-msvc)    ARCH=x86_64; OS=windows ;;
-  x86_64-apple-darwin)       ARCH=x86_64; OS=macos ;;
-  aarch64-apple-darwin)      ARCH=arm64;  OS=macos ;;
+  x86_64-unknown-linux-gnu)  ARCH=amd64;        OS=linux ;;
+  aarch64-unknown-linux-gnu) ARCH=arm64;        OS=linux ;;
+  x86_64-pc-windows-msvc)    ARCH=x86_64;       OS=windows ;;
+  x86_64-apple-darwin)       ARCH=macos-x86_64; OS=macos ;;
+  aarch64-apple-darwin)      ARCH=macos-arm64;  OS=macos ;;
   *) echo "unsupported target: $TARGET" >&2; exit 1 ;;
 esac
 
